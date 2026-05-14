@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 6117975404011949423}
   - component: {fileID: 815007350283661448}
   - component: {fileID: 3951155907654562284}
-  - component: {fileID: -7988117238038104618}
+  - component: {fileID: 1261188752788090860}
+  - component: {fileID: 6935259963177134401}
   m_Layer: 0
   m_Name: Coin
   m_TagString: Untagged
@@ -104,8 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87e12595e4111e74f8d3f515eb45de48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotationScript
---- !u!65 &-7988117238038104618
-BoxCollider:
+--- !u!136 &1261188752788090860
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -119,9 +120,24 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.0000001, y: 2, z: 1.0000002}
+  serializedVersion: 2
+  m_Radius: 0.7
+  m_Height: 2
+  m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &6935259963177134401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206450350257004291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1df039529c0657543baaf36d11a7a095, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinScript
+  score: 5
