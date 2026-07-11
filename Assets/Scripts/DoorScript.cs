@@ -7,11 +7,8 @@ public class DoorScript : MonoBehaviour, IInteractible
 
     public int Interact()
     {
-        if (!isOpen) 
-            transform.Rotate(rotateAmount);
-        else 
-            transform.Rotate(rotateAmount * -1);
-
+        var animator = GetComponent<Animator>();
+        animator.SetBool("isOpen", isOpen);
         isOpen = !isOpen;
 
         return 0;

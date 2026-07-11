@@ -4,19 +4,25 @@ using UnityEngine.InputSystem;
 public class PlayerScript : MonoBehaviour
 {
     int totalScore = 0;
+    int addedScore = 0;
 
     GameObject lastTrigger;
+
+    bool isMenuShowing = false;
+    public UIManager MyUIManager;
+    void OnMenu()
+    {
+        MyUIManager.ShowMenu(isMenuShowing);
+        isMenuShowing = !isMenuShowing;
+    }
 
     private void OnTriggerEnter(Collider other)
     {
         // Keep track of selected touched object
-        if ((other.gameObject.name.StartsWith("Coin")) || (other.gameObject.name.StartsWith("Door")))
-        {
-            lastTrigger = other.gameObject;
-        }
+        lastTrigger = other.gameObject;
 
         // Logs if player touches goal (with required score or not)
-        if (other.gameObject.name.StartsWith("Goal"))
+        if (other.gameObject.name == "Goal")
         {
             if (totalScore == 3)
             {
@@ -47,8 +53,19 @@ public class PlayerScript : MonoBehaviour
             var interactible = lastTrigger.GetComponent<IInteractible>();
             if (interactible != null)
             {
-                totalScore += interactible.Interact();
-                Debug.Log($"Total score: {totalScore}");
+                if (lastTrigger.tag.Equals("Ball"))
+                {
+                    var rb = lastTrigger.GetComponent<Rigidbody>();
+                    rb.AddForce((transform.forward * 50) + new Vector3(0, 50, 0));
+                }
+
+                addedScore = interactible.Interact();
+                if (addedScore != 0)
+                {
+                    Debug.Log($"Total score: {totalScore}");
+                    totalScore += addedScore;
+                    MyUIManager.SetScore(totalScore);
+                }
             }
 
             //if (coinScript != null)
@@ -68,6 +85,16 @@ public class PlayerScript : MonoBehaviour
         else
         {
             Debug.Log("Nothing to interact with!");
+        }
+    }
+
+    public void AddScore(int addedScore)
+    {
+        if (addedScore != 0)
+        {
+            Debug.Log($"Total score: {totalScore}");
+            totalScore += addedScore;
+            MyUIManager.SetScore(totalScore);
         }
     }
 }
