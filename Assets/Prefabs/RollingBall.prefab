@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 7045737069576175954}
   - component: {fileID: 5761382286187737646}
   - component: {fileID: 6740671981815860934}
+  - component: {fileID: -5855722301073651301}
+  - component: {fileID: -1039154269046581092}
   m_Layer: 0
   m_Name: RollingBall
   m_TagString: Ball
@@ -175,3 +177,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 322adf602bee2674aa68492ee46d45a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallScript
+--- !u!208 &-5855722301073651301
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5378505092996670636}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.5, y: 0.5, z: 0.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 0
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
+--- !u!114 &-1039154269046581092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5378505092996670636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
